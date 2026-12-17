@@ -43,6 +43,8 @@ input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
 .done .ok{width:62px;height:62px;border-radius:50%;background:var(--green-bg);color:var(--green);display:grid;place-items:center;font-size:34px;font-weight:700}
 .done h2{font-size:22px}
 .note{font-size:13.5px;color:var(--mute);background:var(--accent-soft);border-radius:12px;padding:10px 12px}
+@media (min-width:900px){.wrap{max-width:960px;padding-top:24px}body{font-size:16.5px}.brand .en{font-size:46px}
+.items3{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.items3>h2,.items3>.note{grid-column:1/-1}}
 .sending{position:fixed;inset:0;background:rgba(6,10,20,.55);display:grid;place-items:center;z-index:50}.sending div{background:var(--panel);padding:18px 22px;border-radius:16px;font-weight:700}
 </style>
 <script>
@@ -102,14 +104,14 @@ function draw(){
    '<label id="newWrap" hidden>Write your full name<input id="newName" maxlength="80"></label>'+
    '<p class="small mute" id="newNote" hidden>The page owner will check and add you before your details appear in the team record.</p></div>'+
    '<div class="card"><h2>2 · Your details <small lang="ar" dir="rtl">بياناتك</small></h2>'+
-   '<label>Full name <span lang="ar" dir="rtl">الاسم الكامل</span><input id="f_fullName" maxlength="100" placeholder="First, father, grandfather, family name" autocomplete="off"></label><p class="small mute" style="margin:-4px 0 0">Write it once. Leave blank if you already sent it.</p>'+'<label>Job title<input id="f_title" maxlength="80" placeholder="e.g. Staff Nurse"></label>'+
+   '<label><span>Full name · <span lang="ar">الاسم الكامل</span></span><input id="f_fullName" maxlength="100" placeholder="First, father, grandfather, family name" autocomplete="off"></label><p class="small mute" style="margin:-4px 0 0">Write it once. Leave blank if you already sent it.</p>'+'<label>Job title<input id="f_title" maxlength="80" placeholder="e.g. Staff Nurse"></label>'+
    '<div class="grid2">'+fieldInput('empNo','Employee no.','inputmode="numeric" maxlength="30"')+fieldInput('grade','Financial grade','maxlength="30" placeholder="e.g. Grade 7"')+'</div>'+
    '<div class="grid2">'+fieldInput('civilId','Civil ID','inputmode="numeric" maxlength="12"')+(INIT.fields.dob?'<label>Date of birth<input id="f_dob" type="date"></label>':'')+'</div>'+
    '<div class="grid2">'+(INIT.fields.hired?'<label>Date of hire<input id="f_hired" type="date"></label>':'')+(INIT.fields.gender?'<label>Gender<select id="f_gender"><option value=""></option><option>Female</option><option>Male</option></select></label>':'')+'</div>'+
    '<div class="grid2">'+fieldInput('nation','Nationality','maxlength="40"')+fieldInput('phone','Phone','inputmode="tel" maxlength="30"')+'</div>'+
    fieldInput('email','Email','type="email" inputmode="email" maxlength="80"')+fieldInput('address','Address','maxlength="160"')+
    (INIT.fields.quals?'<h3>Qualifications</h3><div id="qs"></div><button type="button" class="btn sm" id="qAdd">+ Add qualification</button>':'')+'</div>'+
-   '<div class="card"><h2>3 · Certificates &amp; training <small lang="ar" dir="rtl">الشهادات والتدريبات</small></h2><div class="note">Fill only what you have or what has been renewed. You can attach a clear photo or PDF of each certificate.</div>'+items+'</div>'+
+   '<div class="card items3"><h2>3 · Certificates &amp; training <small lang="ar" dir="rtl">الشهادات والتدريبات</small></h2><div class="note">Fill only what you have or what has been renewed. You can attach a clear photo or PDF of each certificate.</div>'+items+'</div>'+
    '<div class="card"><h2>4 · Workshops &amp; events <small lang="ar" dir="rtl">الورش والفعاليات</small></h2><div class="small mute">Add courses, workshops, conferences or in-services you attended. Already saved ones are not repeated.</div><div id="ws"></div><button type="button" class="btn sm" id="wAdd">+ Add workshop / event</button></div>'+
    '<p class="msg" id="msg" role="alert"></p>'+
    '<button type="submit" class="btn primary" id="send">Submit · إرسال</button></form>';
