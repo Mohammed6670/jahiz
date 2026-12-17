@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="Mohammed Al Saifi">
+<title>Jahiz | جاهز</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=Noto+Kufi+Arabic:wght@700&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}html,body{margin:0}[hidden]{display:none!important}
+:root{--bg:#f1f6f6;--panel:#fff;--panel2:#f6f8fb;--line:#e0e5ee;--line2:#cfd6e2;--fg:#111a2c;--mute:#5d6a80;--hero:#0d3a3f;--hero2:#175057;--hero-fg:#fff;--hero-mute:#a9cfcf;--accent:#0e8389;--onaccent:#fff;--accent-soft:#dff3f2;--red:#c42b35;--red-bg:#fdeced;--green:#177a4c;--green-bg:#e4f5eb;--shadow:0 1px 2px rgba(17,26,44,.05),0 4px 14px rgba(17,26,44,.05);
+--f-disp:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--f-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1314;--panel:#121d1f;--panel2:#172527;--line:#22373a;--line2:#2c4649;--fg:#e7ecf5;--mute:#94a1b8;--hero:#0b2629;--hero2:#123a3e;--hero-fg:#f2f5fb;--hero-mute:#9cc9c9;--accent:#4fcacb;--onaccent:#04201f;--accent-soft:#143436;--red:#ff858c;--red-bg:#3a1d23;--green:#6bd8a3;--green-bg:#13301f;color-scheme:dark}}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:14px 14px 40px;display:flex;flex-direction:column;gap:12px}
+.hero{background:linear-gradient(135deg,var(--hero),var(--hero2));color:var(--hero-fg);border-radius:18px;padding:18px 18px 16px}
+.eyebrow{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--hero-mute);font-weight:700}
+.brand{display:flex;align-items:baseline;gap:12px;margin:2px 0 6px}.brand .en{font-family:var(--f-disp);font-size:40px;font-weight:700;line-height:1}.brand .ar{font-family:"Noto Kufi Arabic",var(--f-body);font-size:26px;font-weight:700}
+.hero p{margin:4px 0 0;color:var(--hero-mute);font-size:14.5px}.hero p b{color:var(--hero-fg)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+h2{margin:0;font-size:18px;line-height:1.2}h2 small{font-weight:600;color:var(--mute);font-size:13px;margin-inline-start:8px}
+h3{margin:0;font-size:16px}
+.small{font-size:13.5px}.mute{color:var(--mute)}
+label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;font-weight:600;color:var(--mute)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--fg);background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:11px 12px;min-height:46px;width:100%}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:440px){.grid2{grid-template-columns:1fr}}
+.item{border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.item .t{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.item .t b{font-size:15.5px}.tag{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.opt{background:var(--panel);color:var(--mute);border:1px solid var(--line2)}
+.file{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;border-radius:12px;min-height:44px;padding:8px 16px;border:1px solid var(--line2);background:var(--panel);color:var(--fg);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--onaccent);min-height:52px;font-size:17px;width:100%}
+.btn.sm{min-height:38px;padding:4px 12px;font-size:14px}.btn.danger{color:var(--red)}
+.btn[disabled]{opacity:.6;cursor:default}
+.fname{font-size:13.5px;color:var(--green);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rep{border:1px dashed var(--line2);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.msg{font-size:14.5px;font-weight:600;min-height:20px}.msg.err{color:var(--red);background:var(--red-bg);border-radius:12px;padding:10px 12px}
+.done{text-align:center;padding:26px 16px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.done .ok{width:62px;height:62px;border-radius:50%;background:var(--green-bg);color:var(--green);display:grid;place-items:center;font-size:34px;font-weight:700}
+.done h2{font-size:22px}
+.note{font-size:13.5px;color:var(--mute);background:var(--accent-soft);border-radius:12px;padding:10px 12px}
+.sending{position:fixed;inset:0;background:rgba(6,10,20,.55);display:grid;place-items:center;z-index:50}.sending div{background:var(--panel);padding:18px 22px;border-radius:16px;font-weight:700}
+</style>
+<script>
+/* Bridge: the page talks to the Google Apps Script API; data stays in the owner's Google Sheet. */
+window.JAHIZ_API="https://script.google.com/macros/s/AKfycbyT6FoYjwWMsHL6C3zNT36-95IHV8HIpUJUBsKuFO-uoKefz7Z6WxDBXcZbBNNIaOpY/exec";
+(function(){if(window.google&&window.google.script)return;
+function mk(){var ok=null,no=null,o=new Proxy({},{get:function(_,fn){
+ if(fn==='withSuccessHandler')return function(f){ok=f;return o};
+ if(fn==='withFailureHandler')return function(f){no=f;return o};
+ return function(){var args=[].slice.call(arguments);
+  fetch(window.JAHIZ_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args}),redirect:'follow'})
+  .then(function(r){return r.json()}).then(function(r){if(r.ok){ok&&ok(r.v)}else{no&&no({message:r.error})}})
+  .catch(function(e){no&&no({message:'NETWORK '+(e&&e.message||'')})})}}});return o}
+window.google={script:{get run(){return mk()}}}})();
+</script>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="hero">
+    <span class="eyebrow">Staff readiness · <span id="unit">…</span></span>
+    <div class="brand"><span class="en">Jahiz</span><span class="ar" lang="ar" dir="rtl">جاهز</span></div>
+    <p>Fill in your details and send. <b>Leave blank anything that has not changed.</b> Nothing already saved is shown on this page.</p>
+    <p lang="ar" dir="rtl">عبّ بياناتك ثم أرسل. اترك فارغًا ما لم يتغيّر. لا تظهر في هذه الصفحة أي بيانات محفوظة.</p>
+  </div>
+  <div id="body"><div class="card"><p class="mute">Loading…</p></div></div>
+</div>
+<script>
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var INIT=null, FILES={}, QS=[], WS=[];
+var today=function(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+function call(fn){var a=[].slice.call(arguments,1);return new Promise(function(ok,no){google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn].apply(google.script.run,a)})}
+
+function load(){
+  call('pub_init').then(function(d){INIT=d;$('#unit').textContent=d.unit||'';draw()}).catch(function(){
+    $('#body').innerHTML='<div class="card"><h2>Could not load</h2><p class="mute">Check your internet connection and reload the page.</p><button class="btn" onclick="location.reload()">Reload</button></div>'});
+}
+
+function fieldInput(k,l,attr){return INIT.fields[k]?'<label>'+l+'<input id="f_'+k+'" '+(attr||'')+'></label>':''}
+
+function draw(){
+  FILES={};QS=[];WS=[];
+  var d=INIT;
+  var names=d.staff.map(function(s){return '<option value="'+esc(s.id)+'"'+'>'+esc(s.name)+'</option>'}).join('');
+  var items=d.items.map(function(it){
+    var sub=it.months?'Renews every '+it.months+' months. Enter the date and the expiry is worked out.':'Enter the expiry date from your card.';
+    return '<div class="item" data-it="'+esc(it.id)+'"><div class="t"><b>'+esc(it.name)+'</b><span class="tag'+(it.req?'':' opt')+'">'+(it.req?'Required':'Optional')+'</span></div><span class="small mute">'+esc(sub)+'</span>'+
+      '<div class="grid2"><label>'+(it.kind==='cert'?'Passed / issued':'Completed')+'<input type="date" class="i_date" max="'+today()+'"></label><label>Expiry'+(it.months?' (optional)':'')+'<input type="date" class="i_exp"></label></div>'+
+      '<div class="file"><button type="button" class="btn sm i_pick">Add certificate photo or PDF</button><span class="fname" hidden></span><button type="button" class="btn sm danger i_rm" hidden>Remove</button><input type="file" class="i_file" accept="image/*,application/pdf" hidden></div></div>'}).join('');
+  $('#body').innerHTML=
+   '<form id="frm" autocomplete="off" novalidate style="display:flex;flex-direction:column;gap:12px">'+
+   '<div class="card"><h2>1 · Who are you? <small lang="ar" dir="rtl">من أنت؟</small></h2>'+
+   '<label>Your name<select id="who"><option value="">Choose your name…</option>'+names+'<option value="__new">My name is not on the list</option></select></label>'+
+   '<label id="newWrap" hidden>Write your full name<input id="newName" maxlength="80"></label>'+
+   '<p class="small mute" id="newNote" hidden>The page owner will check and add you before your details appear in the team record.</p></div>'+
+   '<div class="card"><h2>2 · Your details <small lang="ar" dir="rtl">بياناتك</small></h2>'+
+   '<label>Full name <span lang="ar" dir="rtl">الاسم الكامل</span><input id="f_fullName" maxlength="100" placeholder="First, father, grandfather, family name" autocomplete="off"></label><p class="small mute" style="margin:-4px 0 0">Write it once. Leave blank if you already sent it.</p>'+'<label>Job title<input id="f_title" maxlength="80" placeholder="e.g. Staff Nurse"></label>'+
+   '<div class="grid2">'+fieldInput('empNo','Employee no.','inputmode="numeric" maxlength="30"')+fieldInput('grade','Financial grade','maxlength="30" placeholder="e.g. Grade 7"')+'</div>'+
+   '<div class="grid2">'+fieldInput('civilId','Civil ID','inputmode="numeric" maxlength="12"')+(INIT.fields.dob?'<label>Date of birth<input id="f_dob" type="date"></label>':'')+'</div>'+
+   '<div class="grid2">'+(INIT.fields.hired?'<label>Date of hire<input id="f_hired" type="date"></label>':'')+(INIT.fields.gender?'<label>Gender<select id="f_gender"><option value=""></option><option>Female</option><option>Male</option></select></label>':'')+'</div>'+
+   '<div class="grid2">'+fieldInput('nation','Nationality','maxlength="40"')+fieldInput('phone','Phone','inputmode="tel" maxlength="30"')+'</div>'+
+   fieldInput('email','Email','type="email" inputmode="email" maxlength="80"')+fieldInput('address','Address','maxlength="160"')+
+   (INIT.fields.quals?'<h3>Qualifications</h3><div id="qs"></div><button type="button" class="btn sm" id="qAdd">+ Add qualification</button>':'')+'</div>'+
+   '<div class="card"><h2>3 · Certificates &amp; training <small lang="ar" dir="rtl">الشهادات والتدريبات</small></h2><div class="note">Fill only what you have or what has been renewed. You can attach a clear photo or PDF of each certificate.</div>'+items+'</div>'+
+   '<div class="card"><h2>4 · Workshops &amp; events <small lang="ar" dir="rtl">الورش والفعاليات</small></h2><div class="small mute">Add courses, workshops, conferences or in-services you attended. Already saved ones are not repeated.</div><div id="ws"></div><button type="button" class="btn sm" id="wAdd">+ Add workshop / event</button></div>'+
+   '<p class="msg" id="msg" role="alert"></p>'+
+   '<button type="submit" class="btn primary" id="send">Submit · إرسال</button></form>';
+  bind();
+}
+
+function bind(){
+  var who=$('#who');
+  var upd=function(){var n=who.value==='__new';$('#newWrap').hidden=!n;$('#newNote').hidden=!n};
+  who.onchange=upd;upd();
+  document.querySelectorAll('.item').forEach(function(box){
+    var id=box.dataset.it,inp=$('.i_file',box),nm=$('.fname',box),rm=$('.i_rm',box),pk=$('.i_pick',box);
+    pk.onclick=function(){inp.value='';inp.click()};
+    rm.onclick=function(){delete FILES[id];nm.hidden=true;rm.hidden=true;pk.textContent='Add certificate photo or PDF'};
+    inp.onchange=function(){var f=inp.files[0];if(!f)return;
+      if(!/^image\//.test(f.type)&&f.type!=='application/pdf'){say('Choose a photo or a PDF.');return}
+      nm.hidden=false;nm.style.color='';nm.textContent='Preparing…';
+      prep(f).then(function(o){FILES[id]=o;nm.textContent='✓ '+f.name;nm.style.color='';rm.hidden=false;pk.textContent='Replace';say('')}).catch(function(e){nm.hidden=true;say(String(e&&e.message||'Could not read that file.'))})};
+  });
+  var qa=$('#qAdd');if(qa){qa.onclick=function(){QS.push({deg:'',spec:'',year:''});drawQs()};}
+  $('#wAdd').onclick=function(){WS.push({title:'',date:'',hours:'',kind:'Workshop',provider:''});drawWs()};
+  $('#frm').onsubmit=function(e){e.preventDefault();send()};
+}
+
+function drawQs(){var el=$('#qs');if(!el)return;
+  el.innerHTML=QS.map(function(q,i){return '<div class="rep"><div class="grid2"><label>Degree<input data-q="'+i+'" data-k="deg" value="'+esc(q.deg)+'" maxlength="60" placeholder="e.g. BSN"></label><label>Specialty<input data-q="'+i+'" data-k="spec" value="'+esc(q.spec)+'" maxlength="60"></label></div><div class="row"><label style="flex:1">Year<input data-q="'+i+'" data-k="year" value="'+esc(q.year)+'" inputmode="numeric" maxlength="4"></label><button type="button" class="btn sm danger" data-qrm="'+i+'">Remove</button></div></div>'}).join('');
+  el.querySelectorAll('[data-q]').forEach(function(x){x.oninput=function(){QS[+x.dataset.q][x.dataset.k]=x.value}});
+  el.querySelectorAll('[data-qrm]').forEach(function(x){x.onclick=function(){QS.splice(+x.dataset.qrm,1);drawQs()}});
+}
+function drawWs(){var el=$('#ws');
+  el.innerHTML=WS.map(function(w,i){return '<div class="rep"><label>Title<input data-w="'+i+'" data-k="title" value="'+esc(w.title)+'" maxlength="120"></label><div class="grid2"><label>Date<input type="date" data-w="'+i+'" data-k="date" value="'+esc(w.date)+'" max="'+today()+'"></label><label>Hours<input data-w="'+i+'" data-k="hours" value="'+esc(w.hours)+'" inputmode="decimal" maxlength="5"></label></div><div class="grid2"><label>Type<select data-w="'+i+'" data-k="kind">'+['Workshop','Conference','In-service','Course','Other'].map(function(k){return '<option'+(k===w.kind?' selected':'')+'>'+k+'</option>'}).join('')+'</select></label><label>Provider<input data-w="'+i+'" data-k="provider" value="'+esc(w.provider)+'" maxlength="80"></label></div><div class="row"><button type="button" class="btn sm danger" data-wrm="'+i+'">Remove</button></div></div>'}).join('');
+  el.querySelectorAll('[data-w]').forEach(function(x){var f=function(){WS[+x.dataset.w][x.dataset.k]=x.value};x.oninput=f;x.onchange=f});
+  el.querySelectorAll('[data-wrm]').forEach(function(x){x.onclick=function(){WS.splice(+x.dataset.wrm,1);drawWs()}});
+}
+
+function say(t,err){var m=$('#msg');if(!m)return;m.textContent=t||'';m.className='msg'+(err?' err':'')}
+
+/* images are shrunk in the browser so uploads stay small and fast */
+function prep(f){
+  return new Promise(function(ok,no){
+    if(f.type==='application/pdf'){
+      if(f.size>4.5*1024*1024)return no(new Error('That PDF is over 4.5 MB. Choose a smaller file or take a photo instead.'));
+      var r=new FileReader();r.onload=function(){ok({type:'application/pdf',data:String(r.result).split(',')[1],name:f.name})};r.onerror=function(){no(new Error('Could not read that file.'))};r.readAsDataURL(f);return}
+    var url=URL.createObjectURL(f),img=new Image();
+    img.onload=function(){
+      var max=1500,w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,max/Math.max(w,h));
+      var c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);
+      var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);ok({type:'image/jpeg',data:c.toDataURL('image/jpeg',0.78).split(',')[1],name:f.name})};
+    img.onerror=function(){URL.revokeObjectURL(url);no(new Error('Could not read that photo. Try another one.'))};img.src=url});
+}
+
+function val(id){var e=document.getElementById(id);return e?String(e.value||'').trim():''}
+
+function send(){
+  var who=val('who');
+  if(!who){say('Choose your name first.',true);$('#who').focus();return}
+  var newName=who==='__new'?val('newName'):'';
+  if(who==='__new'&&newName.length<3){say('Write your full name.',true);$('#newName').focus();return}
+  var fields={title:val('f_title'),fullName:val('f_fullName')};
+  ['empNo','civilId','dob','hired','gender','nation','grade','phone','email','address'].forEach(function(k){fields[k]=val('f_'+k)});
+  if(fields.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fields.email)){say('Check the email address.',true);return}
+  if(fields.civilId&&!/^\d{6,12}$/.test(fields.civilId)){say('Civil ID should be numbers only.',true);return}
+  fields.quals=QS.filter(function(q){return q.deg||q.spec||q.year});
+  var items={},bad='';
+  document.querySelectorAll('.item').forEach(function(box){
+    var id=box.dataset.it,d=$('.i_date',box).value,e=$('.i_exp',box).value,f=FILES[id];
+    if(d&&d>today())bad='A completion date is in the future. Check the dates.';
+    if(d||e||f){items[id]={date:d,exp:e,file:f?{type:f.type,data:f.data}:null}}});
+  if(bad){say(bad,true);return}
+  var ws=WS.filter(function(w){return w.title&&w.date});
+  var anyWsHalf=WS.some(function(w){return (w.title&&!w.date)||(!w.title&&w.date)});
+  if(anyWsHalf){say('Each workshop needs a title and a date.',true);return}
+  var btn=$('#send');btn.disabled=true;say('');
+  var ov=document.createElement('div');ov.className='sending';ov.innerHTML='<div>Sending… please wait</div>';document.body.appendChild(ov);
+  call('pub_submit',{staffId:who==='__new'?'':who,newName:newName,fields:fields,items:items,workshops:ws}).then(function(r){
+    ov.remove();
+    done(r,who==='__new')
+  }).catch(function(e){
+    ov.remove();btn.disabled=false;
+    var m=String(e&&e.message||e||'');
+    say(/BUSY/.test(m)?'The system is busy today. Try again tomorrow.':/TOO_LARGE/.test(m)?'A file is too large. Choose smaller photos.':/NOT_FOUND/.test(m)?'Your name was not found. Reload the page and choose it again.':'Could not send. Check your connection and try again.',true)});
+}
+
+function done(r,isNew){
+  var body=r&&r.nothing?'<h2>Nothing to send</h2><p class="mute">You did not fill in anything new.</p>':
+   '<div class="ok">✓</div><h2>Thank you. Sent.</h2><p lang="ar" dir="rtl" class="mute">تم الإرسال. شكرًا لك.</p><p class="mute small">'+(isNew?'The page owner will review your name and add you to the team record.':'Your record has been updated. You can send again any time to add or renew something.')+'</p>';
+  $('#body').innerHTML='<div class="card done">'+body+'<button class="btn primary" id="again" style="max-width:320px">Send another · إرسال جديد</button></div>';
+  $('#again').onclick=function(){load()};
+  scrollTo(0,0);
+}
+load();
+</script>
+</body>
+</html>
